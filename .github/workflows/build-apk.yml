@@ -35,6 +35,12 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # La acción instala por defecto el paquete `tools`, obsoleto y
+          # eliminado por Google del repositorio del SDK: `sdkmanager tools`
+          # falla y tumba el job aquí. El paso siguiente ya instala los
+          # paquetes exactos que necesita el build.
+          packages: ''
 
       - name: Install Android SDK packages
         run: |
@@ -70,7 +76,7 @@ jobs:
           gen drawable-port-xhdpi/splash.png 720 1280
           gen drawable-port-xxhdpi/splash.png 960 1600
           gen drawable-port-xxxhdpi/splash.png 1280 1920
-          for d in hdpi mdpi xhdpi xxhdpi xxxhdpi; do
+          for d in hdpi mdpi xhdpi xxxhdpi; do
             case $d in
               hdpi) s=72; f=162;;
               mdpi) s=48; f=108;;
