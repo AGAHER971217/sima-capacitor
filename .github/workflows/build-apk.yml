@@ -67,6 +67,7 @@ jobs:
         # (El icono/splash definitivos de SIMA siguen pendientes.)
         run: |
           cd android/app/src/main/res
+          mkdir -p drawable drawable-land-hdpi drawable-land-mdpi drawable-land-xhdpi drawable-land-xxhdpi drawable-land-xxxhdpi drawable-port-hdpi drawable-port-mdpi drawable-port-xhdpi drawable-port-xxhdpi drawable-port-xxxhdpi mipmap-hdpi mipmap-mdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi
           gen() { convert -size "${2}x${3}" xc:#1565C0 "$1"; }
           gen drawable/splash.png 480 320
           gen drawable-land-hdpi/splash.png 800 480
