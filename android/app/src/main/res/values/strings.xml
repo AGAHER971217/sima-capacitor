@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SIMA InfoCítricos</string>
+    <string name="title_activity_main">SIMA InfoCítricos</string>
+    <string name="package_name">com.simainfocitricos.app</string>
+    <string name="custom_url_scheme">com.simainfocitricos.app</string>
+</resources>

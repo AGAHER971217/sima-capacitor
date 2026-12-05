@@ -1,0 +1,25 @@
+# SIMA Capacitor — Android shell
+# (El cascarón carga https://simainfocitricos.com en vivo; no empaqueta la web.)
+
+# Dependencies (CI runs `npm ci`)
+node_modules/
+
+# Android build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/app/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Binary assets: los PNG de icono/splash y el gradle-wrapper.jar no se guardan
+# en git; el workflow de GitHub Actions los genera/descarga en CI.
+android/app/src/main/res/**/*.png
+android/gradle/wrapper/gradle-wrapper.jar
+
+# Logs
+*.log

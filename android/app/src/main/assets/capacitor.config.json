@@ -1,0 +1,12 @@
+{
+	"appId": "com.simainfocitricos.app",
+	"appName": "SIMA InfoCítricos",
+	"webDir": "www",
+	"server": {
+		"url": "https://simainfocitricos.com",
+		"cleartext": false
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}
