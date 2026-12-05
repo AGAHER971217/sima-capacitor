@@ -61,25 +61,29 @@ jobs:
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
 
-      - name: Generate placeholder icon/splash PNGs
+      - name: Generate icon/splash PNGs from the real SIMA logo
         # Los PNG de icono/splash son binarios y no se guardan en git;
-        # se generan aquí como color sólido para que aapt pueda empaquetarlos.
-        # (El icono/splash definitivos de SIMA siguen pendientes.)
+        # se generan aquí a partir del logo real: branding/sima-mark.png
+        # (gajos sin texto) para el icono y branding/sima-logo.png
+        # (logo completo) para el splash.
         run: |
           cd android/app/src/main/res
           mkdir -p drawable drawable-land-hdpi drawable-land-mdpi drawable-land-xhdpi drawable-land-xxhdpi drawable-land-xxxhdpi drawable-port-hdpi drawable-port-mdpi drawable-port-xhdpi drawable-port-xxhdpi drawable-port-xxxhdpi mipmap-hdpi mipmap-mdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi
-          gen() { convert -size "${2}x${3}" xc:#1565C0 "$1"; }
-          gen drawable/splash.png 480 320
-          gen drawable-land-hdpi/splash.png 800 480
-          gen drawable-land-mdpi/splash.png 480 320
-          gen drawable-land-xhdpi/splash.png 1280 720
-          gen drawable-land-xxhdpi/splash.png 1600 960
-          gen drawable-land-xxxhdpi/splash.png 1920 1280
-          gen drawable-port-hdpi/splash.png 480 800
-          gen drawable-port-mdpi/splash.png 320 480
-          gen drawable-port-xhdpi/splash.png 720 1280
-          gen drawable-port-xxhdpi/splash.png 960 1600
-          gen drawable-port-xxxhdpi/splash.png 1280 1920
+          MARK="$GITHUB_WORKSPACE/branding/sima-mark.png"
+          LOGO="$GITHUB_WORKSPACE/branding/sima-logo.png"
+          icon() { convert "$MARK" -resize "${2}x${3}" -background none -gravity center -extent "${2}x${3}" "$1"; }
+          splash() { s=$(( ($2 < $3 ? $2 : $3) * 2 / 3 )); convert -size "${2}x${3}" xc:white \( "$LOGO" -resize "${s}x${s}" \) -gravity center -composite "$1"; }
+          splash drawable/splash.png 480 320
+          splash drawable-land-hdpi/splash.png 800 480
+          splash drawable-land-mdpi/splash.png 480 320
+          splash drawable-land-xhdpi/splash.png 1280 720
+          splash drawable-land-xxhdpi/splash.png 1600 960
+          splash drawable-land-xxxhdpi/splash.png 1920 1280
+          splash drawable-port-hdpi/splash.png 480 800
+          splash drawable-port-mdpi/splash.png 320 480
+          splash drawable-port-xhdpi/splash.png 720 1280
+          splash drawable-port-xxhdpi/splash.png 960 1600
+          splash drawable-port-xxxhdpi/splash.png 1280 1920
           for d in hdpi mdpi xhdpi xxhdpi xxxhdpi; do
             case $d in
               hdpi) s=72; f=162;;
@@ -88,9 +92,9 @@ jobs:
               xxhdpi) s=144; f=324;;
               xxxhdpi) s=192; f=432;;
             esac
-            gen mipmap-$d/ic_launcher.png $s $s
-            gen mipmap-$d/ic_launcher_round.png $s $s
-            gen mipmap-$d/ic_launcher_foreground.png $f $f
+            icon mipmap-$d/ic_launcher.png $s $s
+            icon mipmap-$d/ic_launcher_round.png $s $s
+            icon mipmap-$d/ic_launcher_foreground.png $f $f
           done
           ls mipmap-*/ic_launcher.png drawable/splash.png
 
